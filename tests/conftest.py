@@ -31,13 +31,18 @@ def session_logger(request):
     log_format = '%(asctime)s - %(filename)s:[%(lineno)d] - [%(levelname)s] - %(message)s'
 
     # File Handler
-    file_handler = logging.FileHandler(log_file_path)
+    file_handler = logging.FileHandler(log_file_path, encoding="utf-8")
+    import sys
+
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(logging.Formatter(log_format))
     logger.addHandler(file_handler)
 
     # Console Handler
-    console_handler = colorlog.StreamHandler()
+    console_handler = colorlog.StreamHandler(sys.stdout)
     console_handler.setLevel(logging.INFO)
     console_formatter = colorlog.ColoredFormatter(
         '%(log_color)s' + log_format,

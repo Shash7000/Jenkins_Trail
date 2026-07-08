@@ -19,7 +19,7 @@ class Environment:
         Args:
             env_name: Environment name (dev, staging, prod). If None, uses ENV environment variable or defaults to 'dev'
         """
-        self.env_name = env_name or os.getenv('ENV', 'dev')
+        self.env_name = env_name or os.getenv('ENV', 'first_env')
         self.config = self._load_config()
         self.current_env = self.config['environments'][self.env_name]
     
@@ -43,13 +43,13 @@ class Environment:
         """Get base URL for current environment."""
         return self.current_env['base_url']
     
-    def get_username(self):
-        """Get username for current environment."""
-        return self.current_env['username']
-    
-    def get_password(self):
-        """Get password for current environment."""
-        return self.current_env['password']
+    # def get_username(self):
+    #     """Get username for current environment."""
+    #     return self.current_env['username']
+    #
+    # def get_password(self):
+    #     """Get password for current environment."""
+    #     return self.current_env['password']
     
     def get_browser_config(self):
         """Get browser configuration."""

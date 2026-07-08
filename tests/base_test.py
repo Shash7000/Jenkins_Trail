@@ -47,6 +47,9 @@ class BaseTest:
             self.driver.implicitly_wait(self.env.config['browser']['implicit_wait'])
             self.driver.set_page_load_timeout(self.env.config['browser']['page_load_timeout'])
 
+        with allure.step("Navigate to Application"):
+            self.driver.get(self.env.get_base_url())
+
         yield
 
         with allure.step("Test Teardown"):
@@ -80,9 +83,9 @@ class BaseTest:
         options = ChromeOptions()
 
         # Use the PROJECT_ROOT constant defined at the top of the file
-        profile_path = PROJECT_ROOT / "automation_chrome_profile"
-        options.add_argument(f"--user-data-dir={profile_path}")
-        self.logger.info(f"Using dedicated Chrome profile: {profile_path}")
+        # profile_path = PROJECT_ROOT / "automation_chrome_profile"
+        # options.add_argument(f"--user-data-dir={profile_path}")
+        # self.logger.info(f"Using dedicated Chrome profile: {profile_path}")
 
         # --- ADDING YOUR SUGGESTED OPTIONS TO SUPPRESS POPUPS ---
         options.add_experimental_option("excludeSwitches", ["enable-automation"])

@@ -4,6 +4,7 @@ This class is the foundation of the Page Object Model pattern.
 """
 
 import allure
+from selenium.webdriver import ActionChains
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
@@ -49,8 +50,8 @@ class BasePage:
         """
         try:
             element = self.wait.until(EC.visibility_of_element_located(locator))
-            if clear_first:
-                element.clear()
+            # if clear_first:
+            #     element.clear()
             element.send_keys(text)
             self.logger.info(f"Successfully entered text into element: {locator}")
         except TimeoutException:
@@ -103,3 +104,10 @@ class BasePage:
         except Exception as e:
             self.logger.error(f"Failed to navigate to {url}. Error: {e}")
             raise
+
+    @allure.step("Hovering to Element")
+    def hover(self,locator):
+        ele = self.driver.find_element(*locator)
+        act = ActionChains(self.driver)
+        act.move_to_element(ele).perform()
+

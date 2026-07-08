@@ -21,7 +21,7 @@ environments:
 
   # Your actual development environment
   dev:
-    base_url: "https://dev.example.com"
+    base_url: "https://www.example.com/"
     username: "dev_user"
     password: "dev_pass"
   
@@ -37,4 +37,8 @@ environments:
     username: "prod_user"
     password: "prod_pass"
 
-    wego:
+
+  first_env:
+    base_url: "https://www.industrybuying.com/"
+#    username: "dev_user"
+#    password: "dev_pass"
